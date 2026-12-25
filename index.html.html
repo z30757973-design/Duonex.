@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090b14">
+<title>DUONEX — AI Creative Studio</title>
+<style>
+:root{--bg:#090b14;--panel:#111626;--panel2:#171f32;--line:#263149;--text:#f5f7ff;--muted:#a5aec4;--violet:#9b8cff;--cyan:#6de2e8}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#25204d 0,transparent 38%),var(--bg);color:var(--text);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+a{color:inherit;text-decoration:none}.wrap{max-width:1120px;margin:auto;padding:0 22px}
+header{height:76px;border-bottom:1px solid #ffffff12;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:11px;font-weight:850;letter-spacing:1.8px;font-size:20px}.logo{width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,var(--violet),var(--cyan));display:grid;place-items:center;color:#090b14;font-weight:900}
+nav{display:flex;gap:25px;color:var(--muted);font-size:13px}nav a:hover{color:white}
+.actions{display:flex;align-items:center;gap:12px}.lang,.login{background:transparent;border:1px solid var(--line);color:var(--text);border-radius:10px;padding:9px 12px}
+.hero{padding:75px 0 44px;display:grid;grid-template-columns:1.15fr .85fr;gap:45px;align-items:center}
+.eyebrow{color:var(--cyan);font-size:11px;letter-spacing:2.4px;font-weight:800}
+h1{font-size:clamp(42px,7vw,72px);line-height:1.02;letter-spacing:-2.5px;margin:17px 0}
+.grad{background:linear-gradient(90deg,#b6aaff,#71e7e8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--muted);font-size:17px;max-width:560px}
+.hero-card{background:linear-gradient(145deg,#1c2440,#101625);border:1px solid #3a4260;border-radius:24px;padding:22px;box-shadow:0 24px 80px #0007}
+.preview{height:190px;border-radius:16px;background:radial-gradient(circle at 50% 45%,#5d4caa 0,#29234e 24%,#151a2d 62%,#0c1020 100%);display:grid;place-items:center;overflow:hidden;position:relative}
+.orb{width:116px;height:116px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#9e92ff 18%,#4d54b8 48%,#191a43 72%);box-shadow:0 0 65px #9b8cffaa;animation:float 5s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-10px) scale(1.04)}}
+.preview:after{content:"DUONEX / CREATIVE CORE";position:absolute;bottom:13px;left:15px;color:#d8d5ff;font-size:10px;letter-spacing:2px}
+.mini{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin-top:15px}
+.btn{border:0;border-radius:12px;background:linear-gradient(100deg,#a99aff,#6fe1e5);color:#090b14;font-weight:800;padding:13px 18px;cursor:pointer}
+.btn:hover{filter:brightness(1.08)}.btn-outline{background:transparent;border:1px solid var(--line);color:var(--text)}
+.section{padding:36px 0 65px}.section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:22px}
+h2{font-size:27px;margin:0 0 6px;letter-spacing:-.6px}.sub{color:var(--muted);margin:0}
+.tools{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.tool{padding:21px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,#151c2d,#0f1421);min-height:142px;transition:.2s}
+.tool:hover{transform:translateY(-3px);border-color:#7770bb}
+.tool-icon{width:40px;height:40px;border-radius:12px;background:#292747;display:grid;place-items:center;font-size:20px;margin-bottom:14px}
+.tool h3{margin:0 0 4px;font-size:17px}.tool p{margin:0;color:var(--muted);font-size:13px}
+.studio{display:grid;grid-template-columns:1fr 300px;gap:16px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px}
+label{display:block;color:#dce2f4;font-size:13px;font-weight:650;margin:0 0 9px}
+textarea{width:100%;min-height:125px;resize:vertical;background:#090e1a;border:1px solid #303b55;border-radius:12px;padding:14px;color:white;font:inherit;outline:none}
+textarea:focus{border-color:var(--violet)}.panel-row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:13px;flex-wrap:wrap}
+select{background:#0b1020;color:white;border:1px solid var(--line);border-radius:10px;padding:10px}
+.note{font-size:12px;color:var(--muted);margin-top:12px}
+.side-item{padding:12px 0;border-bottom:1px solid var(--line);color:var(--muted);font-size:13px}.side-item b{display:block;color:white;font-size:14px}
+footer{border-top:1px solid #ffffff12;padding:24px 0 35px;color:var(--muted);font-size:12px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#202943;border:1px solid #586386;color:white;padding:13px 17px;border-radius:12px;box-shadow:0 12px 40px #0008;display:none;max-width:90%;z-index:5}
+@media(max-width:760px){nav{display:none}.hero{grid-template-columns:1fr;padding:53px 0 30px;gap:25px}.hero-card{max-width:520px}.studio{grid-template-columns:1fr}.tools{gap:10px}.tool{padding:16px;min-height:135px}.section{padding-bottom:48px}.section-head{align-items:start;gap:10px;flex-direction:column}}
+@media(max-width:390px){.wrap{padding:0 15px}.brand{font-size:17px}.tools{grid-template-columns:1fr}h1{font-size:43px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+ <a class="brand" href="#"><span class="logo">D</span> DUONEX</a>
+ <nav><a href="#tools" data-i="navTools">Инструменты</a><a href="#studio" data-i="navStudio">Студия</a><a href="#about" data-i="navAbout">О проекте</a></nav>
+ <div class="actions"><button class="lang" id="lang">EN</button><button class="login" id="login" data-i="login">Войти</button></div>
+</header>
+<main>
+<section class="hero">
+ <div>
+  <div class="eyebrow" data-i="eyebrow">AI CREATIVE PLATFORM</div>
+  <h1><span data-i="hero1">Твоя идея.</span><br><span class="grad" data-i="hero2">Новый мир.</span></h1>
+  <p class="lead" data-i="lead">Создавай изображения, видеосцены, голоса и звуки в одной творческой студии. Начни с идеи — построй целую историю.</p>
+  <a class="btn" href="#studio" data-i="start">Открыть студию</a>
+ </div>
+ <div class="hero-card">
+  <div class="preview"><div class="orb"></div></div>
+  <div class="mini"><span>DUONEX CREATIVE CORE</span><span>01 / 05</span></div>
+ </div>
+</section>
+<section class="section" id="tools">
+ <div class="section-head"><div><div class="eyebrow" data-i="workspace">WORKSPACE</div><h2 data-i="toolsTitle">Творческие инструменты</h2><p class="sub" data-i="toolsSub">Пять направлений — одна платформа.</p></div></div>
+ <div class="tools">
+  <article class="tool"><div class="tool-icon">✦</div><h3>AI Image</h3><p data-i="imageDesc">Персонажи, миры, постеры и иллюстрации.</p></article>
+  <article class="tool"><div class="tool-icon">▶</div><h3>AI Video</h3><p data-i="videoDesc">Превращай текст и изображения в видеосцены.</p></article>
+  <article class="tool"><div class="tool-icon">◖</div><h3>AI Voice</h3><p data-i="voiceDesc">Озвучивай героев разными голосами и эмоциями.</p></article>
+  <article class="tool"><div class="tool-icon">♫</div><h3>AI Sound</h3><p data-i="soundDesc">Музыка, атмосфера и звуковые эффекты.</p></article>
+  <article class="tool"><div class="tool-icon">▣</div><h3>AI Movie Maker</h3><p data-i="movieDesc">Собирай сцены, звук и субтитры в один ролик.</p></article>
+ </div>
+</section>
+<section class="section" id="studio">
+ <div class="section-head"><div><div class="eyebrow">AI PLAYGROUND</div><h2 data-i="studioTitle">Тестовая студия</h2><p class="sub" data-i="studioSub">Проверь интерфейс на своей идее.</p></div></div>
+ <div class="studio">
+  <div class="panel">
+   <label for="prompt" data-i="promptLabel">Опиши, что хочешь создать</label>
+   <textarea id="prompt" data-placeholder="Например: загадочный герой стоит на крыше ночного города под дождём..." placeholder="Например: загадочный герой стоит на крыше ночного города под дождём..."></textarea>
+   <div class="panel-row"><select id="mode"><option>AI Image</option><option>AI Video</option><option>AI Voice</option><option>AI Sound</option></select><button class="btn" id="generate" data-i="generate">Попробовать</button></div>
+   <p class="note" data-i="demoNote">Демонстрация интерфейса: AI-модели пока не подключены. Нажатие кнопки проверяет работу прототипа.</p>
+  </div>
+  <aside class="panel"><h3 data-i="roadmap">Что дальше?</h3><div class="side-item"><b>01 — <span data-i="r1">Интерфейс</span></b><span data-i="r1d">Готовим основу сайта.</span></div><div class="side-item"><b>02 — <span data-i="r2">Подключение AI</span></b><span data-i="r2d">Выбираем модели и API.</span></div><div class="side-item"><b>03 — <span data-i="r3">Личный кабинет</span></b><span data-i="r3d">Проекты и история генераций.</span></div><div class="side-item"><b>04 — <span data-i="r4">Запуск</span></b><span data-i="r4d">Тестируем с первыми пользователями.</span></div></aside>
+ </div>
+</section>
+<section class="section" id="about"><div class="eyebrow">OUR STORY</div><h2 data-i="aboutTitle">Создано с нуля. С большой целью.</h2><p class="lead" data-i="aboutText">DUONEX — независимый творческий проект. Мы начинаем с простого прототипа и шаг за шагом превращаем его в полезную AI-платформу.</p></section>
+</main>
+<footer><span>© 2026 DUONEX — Prototype v0.1</span><span data-i="footer">Сделано с идеей. Развивается вместе с вами.</span></footer>
+</div>
+<div id="toast" role="status"></div>
+<script>
+const dict={
+ru:{navTools:"Инструменты",navStudio:"Студия",navAbout:"О проекте",login:"Войти",eyebrow:"AI CREATIVE PLATFORM",hero1:"Твоя идея.",hero2:"Новый мир.",lead:"Создавай изображения, видеосцены, голоса и звуки в одной творческой студии. Начни с идеи — построй целую историю.",start:"Открыть студию",workspace:"WORKSPACE",toolsTitle:"Творческие инструменты",toolsSub:"Пять направлений — одна платформа.",imageDesc:"Персонажи, миры, постеры и иллюстрации.",videoDesc:"Превращай текст и изображения в видеосцены.",voiceDesc:"Озвучивай героев разными голосами и эмоциями.",soundDesc:"Музыка, атмосфера и звуковые эффекты.",movieDesc:"Собирай сцены, звук и субтитры в один ролик.",studioTitle:"Тестовая студия",studioSub:"Проверь интерфейс на своей идее.",promptLabel:"Опиши, что хочешь создать",generate:"Попробовать",demoNote:"Демонстрация интерфейса: AI-модели пока не подключены. Нажатие кнопки проверяет работу прототипа.",roadmap:"Что дальше?",r1:"Интерфейс",r1d:"Готовим основу сайта.",r2:"Подключение AI",r2d:"Выбираем модели и API.",r3:"Личный кабинет",r3d:"Проекты и история генераций.",r4:"Запуск",r4d:"Тестируем с первыми пользователями.",aboutTitle:"Создано с нуля. С большой целью.",aboutText:"DUONEX — независимый творческий проект. Мы начинаем с простого прототипа и шаг за шагом превращаем его в полезную AI-платформу.",footer:"Сделано с идеей. Развивается вместе с вами.",placeholder:"Например: загадочный герой стоит на крыше ночного города под дождём...",empty:"Сначала напиши идею в поле.",demo:"Прототип работает! Генерация пока демонстрационная: для настоящих результатов нужно подключить AI-сервис.",loginMsg:"Регистрация появится на следующем этапе."},
+en:{navTools:"Tools",navStudio:"Studio",navAbout:"About",login:"Sign in",eyebrow:"AI CREATIVE PLATFORM",hero1:"Your idea.",hero2:"A new world.",lead:"Create images, video scenes, voices and sounds in one creative studio. Start with an idea — build a whole story.",start:"Open studio",workspace:"WORKSPACE",toolsTitle:"Creative tools",toolsSub:"Five creative directions. One platform.",imageDesc:"Characters, worlds, posters and illustrations.",videoDesc:"Turn text and images into video scenes.",voiceDesc:"Give characters different voices and emotions.",soundDesc:"Music, atmosphere and sound effects.",movieDesc:"Combine scenes, sound and subtitles into one video.",studioTitle:"Test studio",studioSub:"Try the interface with your own idea.",promptLabel:"Describe what you want to create",generate:"Try it",demoNote:"Interface demo: AI models are not connected yet. The button tests the prototype.",roadmap:"What's next?",r1:"Interface",r1d:"Building the website foundation.",r2:"AI integration",r2d:"Choosing models and APIs.",r3:"User account",r3d:"Projects and generation history.",r4:"Launch",r4d:"Testing with first users.",aboutTitle:"Built from zero. Driven by a big vision.",aboutText:"DUONEX is an independent creative project. We start with a simple prototype and turn it into a useful AI platform step by step.",footer:"Built around an idea. Growing with you.",placeholder:"Example: a mysterious hero stands on a rooftop in a rainy night city...",empty:"Write an idea in the field first.",demo:"The prototype works! Generation is only a demo for now. Real results require connecting an AI service.",loginMsg:"Sign-in will be added in a later stage."}
+};
+let lang="ru";const $=id=>document.getElementById(id);
+function setLang(next){lang=next;document.documentElement.lang=lang;$("lang").textContent=lang==="ru"?"EN":"RU";document.querySelectorAll("[data-i]").forEach(el=>{const k=el.dataset.i;if(dict[lang][k])el.textContent=dict[lang][k]});$("prompt").placeholder=dict[lang].placeholder}
+$("lang").addEventListener("click",()=>setLang(lang==="ru"?"en":"ru"));
+function toast(message){$("toast").textContent=message;$("toast").style.display="block";clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>$("toast").style.display="none",4200)}
+$("generate").addEventListener("click",()=>{if(!$("prompt").value.trim()){toast(dict[lang].empty);return}toast(dict[lang].demo)});
+$("login").addEventListener("click",()=>toast(dict[lang].loginMsg));
+</script>
+</body></html>
